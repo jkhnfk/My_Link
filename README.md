@@ -33,10 +33,24 @@
 ```
 
 脚本将自动完成：
-1. Release 编译原生应用与 CLI；
+1. Release 编译**通用二进制**（Apple Silicon `arm64` + Intel `x86_64`）的原生应用与 CLI，并用 `lipo` 自动校验两个架构都存在；
 2. 打包签名 `dist/MyLink.app` 并向系统注册 `mylink://` URL Scheme；
 3. 创建命令行软链接 `~/.local/bin/mylink`；
 4. 安装 `MyLink.lbaction` 至 `~/Library/Application Support/LaunchBar/Actions/`。
+
+> 开发调试时可设置 `MYLINK_NATIVE_ONLY=1 ./Scripts/build_and_install.sh`，仅编译本机架构以加快编译速度。
+
+### 发布版本打包
+
+```bash
+./Scripts/package_release.sh
+```
+
+脚本会先执行通用二进制编译与安装，然后生成可分发的发布物：
+
+- `dist/release/MyLink-1.0.0/`：`MyLink.app`、`MyLink.lbaction`、`bin/mylink` 与 `INSTALL.txt`；
+- `dist/MyLink-1.0.0-universal.zip`：可直接上传到 GitHub Release 的通用二进制压缩包；
+- `dist/MyLink-1.0.0-universal.zip.sha256`：压缩包 SHA-256 校验和。
 
 ---
 
