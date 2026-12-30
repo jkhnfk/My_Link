@@ -1,0 +1,39 @@
+# ============================================================
+# MyLink — Git 忽略规则（只同步源码与工程配置）
+# ============================================================
+
+# ---------- Swift Package Manager / 编译产物 ----------
+/.build/
+/.swiftpm/
+/Packages/
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+*.xcuserstate
+
+# ---------- 构建脚本输出（Scripts/build_and_install.sh 生成） ----------
+# dist/MyLink.app、dist/bin/mylink 等均为 Release 编译打包结果
+/dist/
+
+# ---------- 图标生成脚本产物（Scripts/generate_icon.swift） ----------
+/Packaging/AppIcon.iconset/
+/Packaging/AppIconPreview.png
+
+# ---------- macOS 系统元数据 ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+*.swp
+*~
+
+# ---------- 编辑器 / IDE 本机配置 ----------
+# .vscode/launch.json 由 Swift 扩展自动生成；如需共享调试配置可删除下面这一行
+/.vscode/
+
+# ---------- 本地日志 / 临时文件 ----------
+*.log
+/tmp/

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIconFile</key>
+	<string>icon.png</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.mylink.LaunchBar.action.MyLink</string>
+	<key>CFBundleName</key>
+	<string>MyLink</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0</string>
+	<key>LBAbbreviation</key>
+	<string>ml mylink hook</string>
+	<key>LBDescription</key>
+	<dict>
+		<key>LBArgument</key>
+		<string>无参数（抓取当前窗口）、文件/文件夹（Tab 发送）、或搜索词/URL（Space 输入）</string>
+		<key>LBAuthor</key>
+		<string>MyLink</string>
+		<key>LBResult</key>
+		<string>双向关联列表及增删查改操作菜单</string>
+		<key>LBSummary</key>
+		<string>通过 LaunchBar 对文件、网页、邮件、DEVONthink、Zotero、BibDesk、备忘录等项目建立、查询、修改和删除双向关联，并通过 iCloud 跨 Mac 同步。</string>
+	</dict>
+	<key>LBMinimumLaunchBarVersion</key>
+	<integer>6200</integer>
+	<key>LBScripts</key>
+	<dict>
+		<key>LBDefaultScript</key>
+		<dict>
+			<key>LBAcceptedArgumentTypes</key>
+			<array>
+				<string>path</string>
+				<string>string</string>
+			</array>
+			<key>LBKeepWindowActive</key>
+			<true/>
+			<key>LBResultType</key>
+			<string>unknown</string>
+			<key>LBReturnsResult</key>
+			<true/>
+			<key>LBScriptName</key>
+			<string>default.js</string>
+		</dict>
+	</dict>
+	<key>LBTextInputTitle</key>
+	<string>搜索项目或输入 URL 建立关联</string>
+</dict>
+</plist>
