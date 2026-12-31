@@ -8,6 +8,7 @@
    - **全局快捷键 `⌃⌥Space`**：在任意前台应用中一键呼出上下文悬浮窗，自动抓取当前选中的文件、正在浏览的网页、选中的邮件、文献或任意窗口打开的文档路径。
    - **两步快速关联 (`⌘C` 暂存 → `⌘V` 关联)**：在项目 A 点击「复制链接并暂存」，切换到项目 B 点击「关联暂存项」（或直接拖拽任意文件/URL 进入窗口），立即建立双向连接。
    - **三栏主管理中心**：按类型/星标/关键词检索、增删改项目属性与关系标签、探索**二度关联网络**，并支持生成防改名的永久链接 `mylink://open/<uuid>` 与 Markdown 链接。
+   - **Dock 图标智能显隐**：打开主管理中心时自动切回常规应用（显示 Dock 图标），关闭最后一个主窗口后立即隐藏 Dock 图标并常驻菜单栏；通过 Dock/Spotlight 重新打开、`mylink://show/<id>` 深链或菜单栏菜单均可可靠恢复窗口与 Dock 图标。
 2. **LaunchBar 深度集成 (`MyLink.lbaction`) — 完整增、删、查、改**
    - **直接回车 (`MyLink` / 缩写 `ml`)**：自动识别当前前台窗口项目，直接在 LaunchBar 列表中展示其所有关联项目（回车即打开，按 `→` 展开解除关联/修改关系标签/跳转关联列表等操作）以及一键「暂存当前项」或「与暂存项建立关联」。
    - **`Tab` 发送单个文件/文件夹**：立即列出该文件的全部关联项，并提供暂存、关联已有项目、重命名标题、修改标签、修改备注、星标及删除操作。
@@ -48,9 +49,11 @@
 
 脚本会先执行通用二进制编译与安装，然后生成可分发的发布物：
 
-- `dist/release/MyLink-1.0.0/`：`MyLink.app`、`MyLink.lbaction`、`bin/mylink` 与 `INSTALL.txt`；
-- `dist/MyLink-1.0.0-universal.zip`：可直接上传到 GitHub Release 的通用二进制压缩包；
-- `dist/MyLink-1.0.0-universal.zip.sha256`：压缩包 SHA-256 校验和。
+- `dist/release/MyLink-<version>/`：`MyLink.app`、`MyLink.lbaction`、`bin/mylink` 与 `INSTALL.txt`；
+- `dist/MyLink-<version>-universal.zip`：可直接上传到 GitHub Release 的通用二进制压缩包；
+- `dist/MyLink-<version>-universal.zip.sha256`：压缩包 SHA-256 校验和。
+
+其中 `<version>` 取自 `Packaging/Info.plist` 的 `CFBundleShortVersionString`。
 
 ---
 

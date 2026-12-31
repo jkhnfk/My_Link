@@ -7,9 +7,15 @@ import MyLinkCore
 public final class FloatingHUDController {
     private var panel: KeyableHUDPanel?
     private let viewModel: AppViewModel
+    public var onVisibilityChanged: (() -> Void)?
 
     public init(viewModel: AppViewModel) {
         self.viewModel = viewModel
+    }
+
+    @MainActor
+    public var isVisible: Bool {
+        panel?.isVisible == true
     }
 
     @MainActor
@@ -61,11 +67,13 @@ public final class FloatingHUDController {
         }
         NSApp.activate(ignoringOtherApps: true)
         panel.makeKeyAndOrderFront(nil)
+        onVisibilityChanged?()
     }
 
     @MainActor
     public func hideHUD() {
         panel?.orderOut(nil)
+        onVisibilityChanged?()
     }
 }
 
