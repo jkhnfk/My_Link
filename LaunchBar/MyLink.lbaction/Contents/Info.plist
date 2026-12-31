@@ -9,7 +9,7 @@
 	<key>CFBundleName</key>
 	<string>MyLink</string>
 	<key>CFBundleVersion</key>
-	<string>1.0.0</string>
+	<string>1.0.1</string>
 	<key>LBAbbreviation</key>
 	<string>ml mylink hook</string>
 	<key>LBDescription</key>
