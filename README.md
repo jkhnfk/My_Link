@@ -55,6 +55,25 @@
 
 其中 `<version>` 取自 `Packaging/Info.plist` 的 `CFBundleShortVersionString`。
 
+### 发布到 GitHub Release
+
+```bash
+# 1. 打包（生成 dist/MyLink-<version>-universal.zip 与 .sha256）
+./Scripts/package_release.sh
+
+# 2. 写发布说明（可用 --tag 指定版本，默认取 Info.plist 版本号）
+#    Docs/release-notes/v<version>.md
+
+# 3. 打标签并推送
+git tag -a v<version> -m "MyLink v<version>"
+git push origin main --tags
+
+# 4. 上传发布资产（幂等：已存在则更新说明并覆盖同名资产）
+python3 Scripts/publish_release.py            # 可加 --dry-run 预览
+```
+
+`publish_release.py` 通过 `git credential-osxkeychain` 读取 `github.com` 令牌、解析 `origin` 得到仓库名，上传 `MyLink-<version>-universal.zip` 与同名 `.sha256`，并校验远端摘要与本地 SHA-256 是否一致。
+
 ---
 
 ## CLI 命令行速查 (`mylink`)

@@ -37,3 +37,7 @@ xcuserdata/
 # ---------- 本地日志 / 临时文件 ----------
 *.log
 /tmp/
+
+# ---------- 发布脚本（Scripts/publish_release.py）的 Python 字节码缓存 ----------
+__pycache__/
+*.pyc
